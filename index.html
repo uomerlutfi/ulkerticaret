@@ -11,12 +11,12 @@
 <meta property="og:image" content="https://ulkerticaret.com/sibirya-komur.jpg">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0E2440">
+<meta name="theme-color" content="#17150F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
 <style>[hidden]{display:none!important}</style>
-<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="site.css?v=4">
 <script type="application/ld+json" id="ld">
 {
   "@context": "https://schema.org",
@@ -48,54 +48,61 @@
 
 <main>
 <section class="hero">
+  <img class="hero-bg" id="heroImg" src="yakacak-odun.jpg" alt="" width="900" height="675">
   <div class="wrap hero-in">
-    <div class="hero-copy">
-      <h1 id="heroTitle">Odun, kömür, soba.<br>Finike Yeşilyurt.</h1>
-      <p id="heroText" class="hero-text">Kışlık yakacağınızı tek yerden alın. Telefonla ya da WhatsApp'tan sipariş verin, kapınıza getirelim.</p>
-      <div class="cta">
-        <a class="btn btn-gold" id="heroCall" href="tel:+905323151136">Hemen ara</a>
-        <a class="btn btn-wa" id="heroWa" href="https://wa.me/905323151136">WhatsApp'tan yaz</a>
-      </div>
-      <ul class="facts" id="facts">
-        <li><b>24 saat</b> açık</li><li><b>Eve teslimat</b> Finike ve çevresi</li><li><b>Yeşilyurt</b>, Hallaç Camii karşısı</li>
-      </ul>
+    <h1 id="heroTitle">Odun, kömür, soba.
+Finike Yeşilyurt.</h1>
+    <p id="heroText" class="hero-text">Kışlık yakacağınızı tek yerden alın. Telefonla ya da WhatsApp'tan sipariş verin, kapınıza getirelim.</p>
+    <div class="cta">
+      <a class="btn btn-gold btn-lg" id="heroCall" href="tel:+905323151136">Hemen ara</a>
+      <a class="btn btn-light btn-lg" id="heroWa" href="https://wa.me/905323151136">WhatsApp'tan yaz</a>
     </div>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true"></div>
+
+<section class="sign-wrap">
+  <div class="wrap sign-in">
     <aside class="board" aria-labelledby="boardTitle">
       <div class="board-head"><h2 id="boardTitle">Bugünkü fiyatlar</h2><span class="board-date" id="boardDate"></span></div>
       <ol class="board-rows" id="boardRows"></ol>
       <p class="board-note" id="boardNote">Fiyatlar günlük güncellenir. Toplu alımda fiyat için arayın.</p>
     </aside>
+    <ul class="facts" id="facts"></ul>
   </div>
-  <div class="hero-photo"><img id="heroImg" src="yakacak-odun.jpg" alt="Ülker Ticaret Finike kömür teslimatı" width="900" height="1200"></div>
 </section>
 
 <section class="products" id="urunler">
   <div class="wrap">
-    <div class="tabs" role="tablist" id="tabs"></div>
-    <div class="cat-head"><h2 id="catTitle">Finike kömür çeşitleri</h2><p id="catText"></p></div>
+    <div class="sec-head">
+      <h2 id="catTitle">Finike kömür çeşitleri</h2>
+      <div class="tabs" role="tablist" id="tabs"></div>
+    </div>
+    <p class="cat-text" id="catText"></p>
     <div class="plist" id="plist"></div>
   </div>
 </section>
 
 <section class="delivery" id="teslimat">
   <div class="wrap delivery-in">
+    <img id="delImg" src="eve-teslimat.jpg" alt="Finike kömür eve teslimat" loading="lazy" width="900" height="1200">
     <div>
       <h2 id="delTitle">Kapınıza getiriyoruz</h2>
       <p id="delText"></p>
-      <div class="cta"><a class="btn btn-gold" id="delCall" href="tel:+905323151136">Sipariş ver</a><a class="btn btn-ghost" id="delWa" href="https://wa.me/905323151136">WhatsApp</a></div>
+      <div class="cta"><a class="btn btn-dark btn-lg" id="delCall" href="tel:+905323151136">Sipariş ver</a><a class="btn btn-outline btn-lg" id="delWa" href="https://wa.me/905323151136">WhatsApp</a></div>
     </div>
-    <img id="delImg" src="eve-teslimat.jpg" alt="Finike kömür eve teslimat" loading="lazy" width="900" height="1200">
   </div>
 </section>
 
 <section class="faq" id="sorular">
-  <div class="wrap"><h2>Sık sorulanlar</h2><div class="faq-list" id="faqList"></div></div>
+  <div class="wrap faq-in"><h2>Sık sorulanlar</h2><div class="faq-list" id="faqList"></div></div>
 </section>
 
 <section class="contact" id="iletisim">
   <div class="wrap contact-in">
     <div>
-      <h2>Adres ve iletişim</h2>
+      <h2>Bize ulaşın</h2>
       <p class="big-phone"><a id="cPhone" href="tel:+905323151136">0532 315 11 36</a></p>
       <dl class="info">
         <dt>Adres</dt><dd id="cAddr"></dd>
@@ -108,10 +115,10 @@
 </section>
 </main>
 
-<footer class="foot"><div class="wrap" id="foot">Ülker Ticaret · Finike kömür, odun, soba ve soba malzemeleri</div></footer>
-<div class="bar"><a class="btn btn-gold" id="barCall" href="tel:+905323151136">Ara</a><a class="btn btn-wa" id="barWa" href="https://wa.me/905323151136">WhatsApp</a></div>
+<footer class="foot"><div class="wrap foot-in"><span class="mark"><b>Ülker</b><span>Ticaret</span></span><span id="foot">Ülker Ticaret · Finike kömür, odun, soba ve soba malzemeleri</span></div></footer>
+<div class="bar"><a class="btn btn-gold" id="barCall" href="tel:+905323151136">Ara</a><a class="btn btn-light" id="barWa" href="https://wa.me/905323151136">WhatsApp</a></div>
 
-<script src="defaults.js?v=3"></script>
-<script type="module" src="site.js?v=3"></script>
+<script src="defaults.js?v=4"></script>
+<script type="module" src="site.js?v=4"></script>
 </body>
 </html>

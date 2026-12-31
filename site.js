@@ -47,7 +47,7 @@ function renderProducts() {
       <h3>${esc(p.name)}</h3>
       <p>${esc(p.desc)}</p>
       <div class="meta">
-        <span class="price">${p.price !== "" && p.price != null ? money(p.price) + (p.unit ? ` <small>/ ${esc(p.unit)}</small>` : "") : "Fiyat için arayın"}</span>
+        <span class="price">${p.price !== "" && p.price != null ? money(p.price) + (p.unit ? ` <small>/ ${esc(p.unit)}</small>` : "") : `<span class="ask">Fiyat için arayın</span>`}</span>
         <span class="stock ${p.stock ? "" : "no"}">${p.stock ? "Stokta" : "Tükendi"}</span>
       </div>
     </article>`).join("") || `<p class="empty">Bu kategoride ürün yok.</p>`;

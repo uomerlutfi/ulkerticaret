@@ -1,5 +1,5 @@
 [hidden]{display:none!important}
-:root{--navy:#0E2440;--blue:#1F6FD1;--gold:#F2B632;--ember:#E2552B;--ink:#1B1A18;--mute:#5B6170;--line:#DFE3EA;--bg:#F3F5F8;--f:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{--navy:#17150F;--blue:#1F6FD1;--gold:#F5B800;--ember:#E2552B;--ink:#1B1A18;--mute:#5B6170;--line:#DFE3EA;--bg:#F3F5F8;--f:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f)}
 h1,h2,h3{margin:0;line-height:1.15}

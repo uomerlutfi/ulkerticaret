@@ -126,7 +126,7 @@ const PAGES = {
       { k: "name", l: "Sekme adı" }, { k: "title", l: "Bölüm başlığı" },
       { k: "text", l: "Bölüm açıklaması", t: "area", wide: true }
     ], () => ({ id: newId("c"), name: "", title: "", text: "" }), x => x.name)) },
-  delivery: { title: "Teslimat bölümü", draw: p => p.append(card("Teslimat", "Mavi bantlı teslimat bölümü.", [
+  delivery: { title: "Teslimat bölümü", draw: p => p.append(card("Teslimat", "Sarı bantlı teslimat bölümü.", [
     { k: "delivery.on", l: "Bölümü göster", t: "bool", wide: true },
     { k: "delivery.title", l: "Başlık", wide: true },
     { k: "delivery.text", l: "Metin", t: "area", wide: true },
@@ -153,9 +153,9 @@ const PAGES = {
       { k: "footer", l: "En alttaki yazı", wide: true }
     ]));
     p.append(card("Renkler", "Sitenin dört ana rengi.", [
-      { k: "theme.dark", l: "Koyu zemin (üst kısım)", t: "color" },
-      { k: "theme.primary", l: "Mavi (teslimat bandı)", t: "color" },
-      { k: "theme.accent", l: "Vurgu (butonlar, pano)", t: "color" },
+      { k: "theme.dark", l: "Koyu zemin (üst kısım, iletişim)", t: "color" },
+      { k: "theme.primary", l: "İkincil renk", t: "color" },
+      { k: "theme.accent", l: "Sarı (tabela, butonlar, teslimat bandı)", t: "color" },
       { k: "theme.ember", l: "Uyarı (tükendi)", t: "color" }
     ]));
   } },
