@@ -149,7 +149,7 @@ const PAGES = {
   ])) },
   general: { title: "Genel ve görünüm", draw: p => {
     p.append(card("İşletme", "", [
-      { k: "brand.name", l: "İşletme adı", h: "İlk kelime sarı, gerisi beyaz yazılır." },
+      { k: "brand.name", l: "İşletme adı", h: "İlk kelime koyu, gerisi turuncu yazılır." },
       { k: "brand.tagline", l: "Kısa tanım" },
       { k: "footer", l: "En alttaki yazı", wide: true }
     ]));
