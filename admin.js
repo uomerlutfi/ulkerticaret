@@ -109,7 +109,8 @@ const PAGES = {
       { k: "hero.callText", l: "Arama butonu yazısı" },
       { k: "hero.waText", l: "WhatsApp butonu yazısı" },
       { k: "hero.facts", l: "Kısa bilgiler (her satıra bir tane)", t: "area", list: true, wide: true },
-      { k: "hero.img", l: "Üst kısımdaki geniş fotoğraf", t: "img" }
+      { k: "hero.img", l: "Üst kısımdaki büyük fotoğraf", t: "img" },
+      { k: "hero.img2", l: "Üst kısımdaki küçük fotoğraf", t: "img" }
     ]));
     p.append(card("Fiyat panosu", "Panoda hangi ürünlerin görüneceğini Ürünler sayfasından \"Fiyat panosunda göster\" ile seçersiniz.", [
       { k: "hero.boardTitle", l: "Pano başlığı" },
@@ -126,7 +127,7 @@ const PAGES = {
       { k: "name", l: "Sekme adı" }, { k: "title", l: "Bölüm başlığı" },
       { k: "text", l: "Bölüm açıklaması", t: "area", wide: true }
     ], () => ({ id: newId("c"), name: "", title: "", text: "" }), x => x.name)) },
-  delivery: { title: "Teslimat bölümü", draw: p => p.append(card("Teslimat", "Sarı bantlı teslimat bölümü.", [
+  delivery: { title: "Teslimat bölümü", draw: p => p.append(card("Teslimat", "Yeşil kutulu teslimat bölümü.", [
     { k: "delivery.on", l: "Bölümü göster", t: "bool", wide: true },
     { k: "delivery.title", l: "Başlık", wide: true },
     { k: "delivery.text", l: "Metin", t: "area", wide: true },
@@ -153,9 +154,9 @@ const PAGES = {
       { k: "footer", l: "En alttaki yazı", wide: true }
     ]));
     p.append(card("Renkler", "Sitenin dört ana rengi.", [
-      { k: "theme.dark", l: "Koyu zemin (üst kısım, iletişim)", t: "color" },
-      { k: "theme.primary", l: "İkincil renk", t: "color" },
-      { k: "theme.accent", l: "Sarı (tabela, butonlar, teslimat bandı)", t: "color" },
+      { k: "theme.dark", l: "Koyu zemin (fiyat panosu, alt kısım)", t: "color" },
+      { k: "theme.primary", l: "Teslimat bölümü rengi", t: "color" },
+      { k: "theme.accent", l: "Vurgu (butonlar, fiyatlar)", t: "color" },
       { k: "theme.ember", l: "Uyarı (tükendi)", t: "color" }
     ]));
   } },

@@ -81,8 +81,15 @@ function render() {
   $("boardTitle").textContent = s.hero.boardTitle;
   $("boardNote").textContent = s.hero.boardNote;
   $("boardDate").textContent = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long" });
-  $("facts").innerHTML = (s.hero.facts || []).filter(Boolean).map(f => `<li>${esc(f)}</li>`).join("");
+  const ICONS = [
+    '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+    '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'
+  ];
+  $("facts").innerHTML = (s.hero.facts || []).filter(Boolean).map((f, i) =>
+    `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[i % 3]}</svg>${esc(f)}</li>`).join("");
   setImg($("heroImg"), s.hero.img);
+  setImg($("heroImg2"), s.hero.img2 || PRODUCTS.find(p => p.img)?.img);
 
   renderBoard();
   renderProducts();

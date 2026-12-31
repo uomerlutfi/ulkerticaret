@@ -6,13 +6,14 @@ window.DEFAULT_SITE = {
     title: "Finike Kömür, Odun ve Soba | Ülker Ticaret – Kömürcü, Oduncu",
     description: "Finike'de kömür, yakacak odun, soba ve soba malzemeleri. İthal Sibirya kömürü, briket kömür, sobalık kömür, emaye soba borusu. 24 saat açık, eve teslimat. 0532 315 11 36"
   },
-  theme: { primary: "#1F6FD1", dark: "#17150F", accent: "#F5B800", ember: "#E2552B" },
+  theme: { primary: "#2F5D50", dark: "#24211D", accent: "#E39B2D", ember: "#C2462A" },
   brand: { name: "Ülker Ticaret", tagline: "Odun, kömür, soba — Finike" },
   banner: { on: false, text: "Kış kampanyası: Sibirya kömüründe toplu alımda indirim. Bilgi için arayın.", link: "" },
   hero: {
     title: "Odun, kömür, soba.\nFinike Yeşilyurt.",
     text: "Kışlık yakacağınızı tek yerden alın. Telefonla ya da WhatsApp'tan sipariş verin, kapınıza getirelim.",
     img: "yakacak-odun.jpg",
+    img2: "sibirya-komur.jpg",
     boardTitle: "Bugünkü fiyatlar",
     boardNote: "Fiyatlar günlük güncellenir. Toplu alımda fiyat için arayın.",
     facts: ["24 saat açık", "Finike ve çevresine eve teslimat", "Yeşilyurt, Hallaç Camii karşısı"],
