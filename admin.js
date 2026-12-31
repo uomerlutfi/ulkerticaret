@@ -325,7 +325,12 @@ if (!DB.ready) {
   $("loginBtn").hidden = true;
 } else {
   const auth = getAuth(DB.app);
-  $("loginBtn").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => { $("gateMsg").textContent = "Giriş yapılamadı: " + e.message; });
+  $("loginBtn").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => {
+    if (/cancelled-popup-request|popup-closed-by-user/.test(e.code)) return;
+    $("gateMsg").textContent = e.code === "auth/popup-blocked"
+      ? "Tarayıcı giriş penceresini engelledi. Adres çubuğundaki uyarıdan açılır pencerelere izin verip tekrar deneyin."
+      : "Giriş yapılamadı: " + e.message;
+  });
   $("logoutBtn").onclick = () => { if (!dirty || confirm("Yayınlanmamış değişiklikler kaybolacak. Çıkılsın mı?")) signOut(auth); };
   onAuthStateChanged(auth, async user => {
     if (!user) { $("app").hidden = true; $("gate").hidden = false; return; }
