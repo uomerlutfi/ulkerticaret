@@ -3,7 +3,7 @@
 // ulaşılamazsa) site bu içerikle açılır.
 window.DEFAULT_SITE = {
   seo: {
-    title: "Finike Kömür, Odun ve Soba | Ülker Ticaret – Kömürcü, Oduncu",
+    title: "Ülker Ticaret | Finike Kömür, Odun ve Soba – Kömürcü, Oduncu",
     description: "Finike'de kömür, yakacak odun, soba ve soba malzemeleri. İthal Sibirya kömürü, briket kömür, sobalık kömür, emaye soba borusu. 24 saat açık, eve teslimat. 0532 315 11 36"
   },
   theme: { primary: "#2F5D50", dark: "#24211D", accent: "#E39B2D", ember: "#C2462A" },
