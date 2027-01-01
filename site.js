@@ -20,16 +20,30 @@ async function setImg(el, ref, alt) {
   if (url) el.src = url;
 }
 
+const note = p => String(p.note || p.desc || "").split(/\.\s/)[0].replace(/\.$/, "");
 function renderBoard() {
   const rows = PRODUCTS.filter(p => p.board);
-  $("boardRows").innerHTML = rows.map(p => `
+  $("boardRows").innerHTML = rows.map((p, i) => `
     <li class="${p.stock ? "" : "out"}">
-      <span class="dot" aria-hidden="true"></span>
-      <span class="nm">${esc(p.name)}${p.stock ? "" : " <small>(tükendi)</small>"}</span>
+      <img class="th" data-b="${i}" alt="" width="60" height="60">
+      <span class="nm">${esc(p.name)}<span class="nt">${p.stock ? esc(note(p)) : `<small class="tag">Şu an tükendi</small>`}</span></span>
       ${p.price !== "" && p.price != null
-        ? `<span class="pr">${money(p.price)}${p.unit ? ` <small>/ ${esc(p.unit)}</small>` : ""}</span>`
+        ? `<span class="pr">${money(p.price)}${p.unit ? `<small>/ ${esc(p.unit)}</small>` : ""}</span>`
         : `<a class="ask" href="${tel(SITE.contact.phone)}">Fiyat için arayın</a>`}
     </li>`).join("") || `<li><span></span><span class="nm">Ürün listesi panelden eklenir.</span></li>`;
+  $("boardRows").querySelectorAll("img[data-b]").forEach(img => {
+    const ref = rows[+img.dataset.b].img;
+    if (ref) setImg(img, ref); else img.remove();
+  });
+}
+
+function renderGallery() {
+  const g = (SITE.gallery || []).filter(x => x.img);
+  $("dukkan").hidden = !SITE.about?.on || !g.length;
+  $("aboutTitle").textContent = SITE.about?.title || "";
+  $("aboutText").textContent = SITE.about?.text || "";
+  $("gallery").innerHTML = g.map((x, i) => `<figure><img data-g="${i}" alt="${esc(x.cap || "Ülker Ticaret Finike")}" loading="lazy">${x.cap ? `<figcaption>${esc(x.cap)}</figcaption>` : ""}</figure>`).join("");
+  $("gallery").querySelectorAll("img[data-g]").forEach(img => setImg(img, g[+img.dataset.g].img));
 }
 
 function renderProducts() {
@@ -66,13 +80,14 @@ function render() {
   b.hidden = !s.banner.on || !s.banner.text;
   b.innerHTML = s.banner.link ? `<a href="${esc(s.banner.link)}">${esc(s.banner.text)}</a>` : esc(s.banner.text);
 
-  const [first, ...rest] = String(s.brand.name).split(" ");
-  $("brand").innerHTML = `<b>${esc(first)}</b><span>${esc(rest.join(" "))}</span>`;
+  $("brand").querySelector("img").alt = s.brand.name;
 
   const T = tel(c.phone), W = wa(c.whatsapp, c.waMessage);
   ["topCall", "heroCall", "delCall", "barCall", "cPhone"].forEach(id => $(id).href = T);
   ["heroWa", "delWa", "barWa"].forEach(id => { $(id).href = W; $(id).hidden = !c.whatsapp; });
   $("topCall").textContent = c.phone; $("cPhone").textContent = c.phone;
+  $("cPhone2").hidden = !c.phone2;
+  if (c.phone2) { $("cPhone2").href = tel(c.phone2); $("cPhone2").textContent = c.phone2; }
 
   $("heroTitle").textContent = s.hero.title;
   $("heroText").textContent = s.hero.text;
@@ -80,7 +95,7 @@ function render() {
   $("heroWa").textContent = s.hero.waText;
   $("boardTitle").textContent = s.hero.boardTitle;
   $("boardNote").textContent = s.hero.boardNote;
-  $("boardDate").textContent = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long" });
+  $("boardDate").textContent = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
   const ICONS = [
     '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
@@ -88,11 +103,10 @@ function render() {
   ];
   $("facts").innerHTML = (s.hero.facts || []).filter(Boolean).map((f, i) =>
     `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[i % 3]}</svg>${esc(f)}</li>`).join("");
-  setImg($("heroImg"), s.hero.img);
-  setImg($("heroImg2"), s.hero.img2 || PRODUCTS.find(p => p.img)?.img);
 
   renderBoard();
   renderProducts();
+  renderGallery();
 
   $("teslimat").hidden = !s.delivery.on;
   $("delTitle").textContent = s.delivery.title;
@@ -111,6 +125,7 @@ function render() {
     [c.facebook, "Facebook"]
   ].filter(x => x[0]).map(([h, t]) => `<a href="${esc(h)}">${t}</a>`).join("");
   $("foot").textContent = s.footer;
+  $("fAddr").textContent = c.address;
 
   // FAQ'yu arama motorlarına da bildir
   let ld = document.getElementById("ldfaq");

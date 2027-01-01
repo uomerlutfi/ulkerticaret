@@ -6,17 +6,20 @@
 <title>Finike Kömür, Odun ve Soba | Ülker Ticaret – Kömürcü, Oduncu</title>
 <meta name="description" content="Finike'de kömür, yakacak odun, soba ve soba malzemeleri. İthal Sibirya kömürü, briket kömür, sobalık kömür, emaye soba borusu. 24 saat açık, eve teslimat. 0532 315 11 36">
 <link rel="canonical" href="https://ulkerticaret.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Ülker Ticaret – Finike kömür, odun, soba">
 <meta property="og:description" content="Finike'de kömür, odun, soba ve soba malzemeleri. 24 saat açık, eve teslimat.">
-<meta property="og:image" content="https://ulkerticaret.com/sibirya-komur.jpg">
+<meta property="og:image" content="https://ulkerticaret.com/og-image.png">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#24211D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700;800&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>[hidden]{display:none!important}</style>
-<link rel="stylesheet" href="site.css?v=5">
+<link rel="stylesheet" href="site.css?v=7">
 <script type="application/ld+json" id="ld">
 {
   "@context": "https://schema.org",
@@ -24,12 +27,13 @@
   "name": "Ülker Ticaret",
   "description": "Finike'de kömür, yakacak odun, soba ve soba malzemeleri satışı. Eve teslimat.",
   "url": "https://ulkerticaret.com/",
+  "logo": "https://ulkerticaret.com/ulker-profil.png",
   "telephone": "+90 532 315 11 36",
-  "image": "https://ulkerticaret.com/sibirya-komur.jpg",
+  "image": "https://ulkerticaret.com/og-image.png",
   "address": {"@type": "PostalAddress","streetAddress": "Yeşilyurt Mah., Atatürk Cad., Hallaç Camii karşısı","addressLocality": "Finike","addressRegion": "Antalya","postalCode": "07740","addressCountry": "TR"},
   "areaServed": "Finike",
   "openingHoursSpecification": {"@type": "OpeningHoursSpecification","dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens": "00:00","closes": "23:59"},
-  "sameAs": ["https://www.instagram.com/ulkerticaret07/"]
+  "sameAs": ["https://www.instagram.com/ulkerticaret07/","https://www.facebook.com/profile.php?id=100054463449764"]
 }
 </script>
 </head>
@@ -38,16 +42,16 @@
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="mark" href="#" id="brand"><b>Ülker</b><span>Ticaret</span></a>
+    <a class="logo" href="#" id="brand" aria-label="Ülker Ticaret ana sayfa"><img src="ulker-logo.svg" alt="Ülker Ticaret" width="300" height="80"></a>
     <nav class="nav" aria-label="Bölümler">
-      <a href="#urunler">Ürünler</a><a href="#teslimat">Teslimat</a><a href="#sorular">Sorular</a><a href="#iletisim">İletişim</a>
+      <a href="#fiyatlar">Fiyatlar</a><a href="#urunler">Ürünler</a><a href="#dukkan">Dükkan</a><a href="#teslimat">Teslimat</a><a href="#iletisim">İletişim</a>
     </nav>
-    <a class="btn btn-amber top-call" id="topCall" href="tel:+905323151136">0532 315 11 36</a>
+    <a class="btn btn-ink top-call" id="topCall" href="tel:+905323151136">0532 315 11 36</a>
   </div>
 </header>
 
 <main>
-<section class="hero">
+<section class="hero" id="fiyatlar">
   <div class="wrap hero-in">
     <div class="hero-copy">
       <h1 id="heroTitle">Odun, kömür, soba.
@@ -57,23 +61,17 @@ Finike Yeşilyurt.</h1>
         <a class="btn btn-amber btn-lg" id="heroCall" href="tel:+905323151136">Hemen ara</a>
         <a class="btn btn-ghost btn-lg" id="heroWa" href="https://wa.me/905323151136">WhatsApp'tan yaz</a>
       </div>
+      <ul class="facts" id="facts"></ul>
     </div>
-    <div class="hero-pics">
-      <img class="pic-a" id="heroImg" src="yakacak-odun.jpg" alt="Ülker Ticaret yakacak odun" width="900" height="675">
-      <img class="pic-b" id="heroImg2" src="sibirya-komur.jpg" alt="Ülker Ticaret kömür" width="675" height="900">
-    </div>
-  </div>
-  <div class="wrap"><ul class="facts" id="facts"></ul></div>
-</section>
 
-<section class="prices">
-  <div class="wrap prices-in">
-    <div class="prices-copy">
-      <h2 id="boardTitle">Bugünkü fiyatlar</h2>
-      <p id="boardNote">Fiyatlar günlük güncellenir. Toplu alımda fiyat için arayın.</p>
-      <p class="board-date" id="boardDate"></p>
+    <div class="board" aria-labelledby="boardTitle">
+      <div class="board-head">
+        <h2 id="boardTitle">Bugünkü fiyatlar</h2>
+        <span class="board-date" id="boardDate"></span>
+      </div>
+      <ol class="board-rows" id="boardRows"></ol>
+      <p class="board-note" id="boardNote">Fiyatlar günlük güncellenir. Toplu alımda fiyat için arayın.</p>
     </div>
-    <ol class="board-rows" id="boardRows"></ol>
   </div>
 </section>
 
@@ -87,15 +85,25 @@ Finike Yeşilyurt.</h1>
   </div>
 </section>
 
+<section class="shop" id="dukkan">
+  <div class="wrap">
+    <div class="shop-head">
+      <h2 id="aboutTitle">Dükkanımızdan</h2>
+      <p id="aboutText"></p>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
 <section class="delivery" id="teslimat">
-  <div class="wrap"><div class="delivery-in">
-    <div>
+  <div class="wrap delivery-in">
+    <img id="delImg" src="teslimat-kamyon.jpg" alt="Ülker Ticaret teslimat aracı" loading="lazy" width="684" height="911">
+    <div class="delivery-copy">
       <h2 id="delTitle">Kapınıza getiriyoruz</h2>
       <p id="delText"></p>
       <div class="cta"><a class="btn btn-amber btn-lg" id="delCall" href="tel:+905323151136">Sipariş ver</a><a class="btn btn-ghost-light btn-lg" id="delWa" href="https://wa.me/905323151136">WhatsApp</a></div>
     </div>
-    <img id="delImg" src="eve-teslimat.jpg" alt="Finike kömür eve teslimat" loading="lazy" width="900" height="1200">
-  </div></div>
+  </div>
 </section>
 
 <section class="faq" id="sorular">
@@ -106,7 +114,10 @@ Finike Yeşilyurt.</h1>
   <div class="wrap contact-in">
     <div class="contact-card">
       <h2>Bize ulaşın</h2>
-      <p class="big-phone"><a id="cPhone" href="tel:+905323151136">0532 315 11 36</a></p>
+      <div class="phones">
+        <a class="big-phone" id="cPhone" href="tel:+905323151136">0532 315 11 36</a>
+        <a class="big-phone" id="cPhone2" href="tel:+905426059884">0542 605 98 84</a>
+      </div>
       <dl class="info">
         <dt>Adres</dt><dd id="cAddr"></dd>
         <dt>Çalışma saatleri</dt><dd id="cHours"></dd>
@@ -118,10 +129,16 @@ Finike Yeşilyurt.</h1>
 </section>
 </main>
 
-<footer class="foot"><div class="wrap foot-in"><span class="mark"><b>Ülker</b><span>Ticaret</span></span><span id="foot">Ülker Ticaret · Finike kömür, odun, soba ve soba malzemeleri</span></div></footer>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="ulker-logo-acik.svg" alt="Ülker Ticaret" width="220" height="58" loading="lazy">
+    <p id="foot">Ülker Ticaret · Finike kömür, odun, soba ve soba malzemeleri</p>
+    <p class="foot-addr" id="fAddr"></p>
+  </div>
+</footer>
 <div class="bar"><a class="btn btn-amber" id="barCall" href="tel:+905323151136">Ara</a><a class="btn btn-ghost" id="barWa" href="https://wa.me/905323151136">WhatsApp</a></div>
 
-<script src="defaults.js?v=5"></script>
-<script type="module" src="site.js?v=5"></script>
+<script src="defaults.js?v=6"></script>
+<script type="module" src="site.js?v=6"></script>
 </body>
 </html>

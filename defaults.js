@@ -22,13 +22,14 @@ window.DEFAULT_SITE = {
   },
   contact: {
     phone: "0532 315 11 36",
+    phone2: "0542 605 98 84",
     whatsapp: "905323151136",
     waMessage: "Merhaba, kömür/odun fiyat bilgisi alabilir miyim?",
     address: "Yeşilyurt Mah., Atatürk Cad., Hallaç Camii karşısı, 07740 Finike / Antalya",
     hours: "Her gün 24 saat açık",
     mapQuery: "Ülker Ticaret Finike",
     instagram: "https://www.instagram.com/ulkerticaret07/",
-    facebook: "",
+    facebook: "https://www.facebook.com/profile.php?id=100054463449764",
     reviewUrl: "https://g.page/r/CVmXV0teldJlEBM/review"
   },
   categories: [
@@ -37,11 +38,24 @@ window.DEFAULT_SITE = {
     { id: "soba", name: "Soba malzemeleri", title: "Soba ve soba malzemeleri", text: "Odun ve kömür sobaları, emaye soba borusu, dirsek ve kurulum için gereken her şey." },
     { id: "diger", name: "Kereste ve diğer", title: "Kereste, merdiven ve diğer ürünler", text: "Kereste mamulleri, 3 ayak ahşap merdiven ve köpek kulübesi." }
   ],
+  about: {
+    on: true,
+    title: "Dükkanımızdan",
+    text: "Yeşilyurt'taki dükkanımızda kömür ve odunun yanında soba, soba borusu, ahşap merdiven, kova ve sepet de bulursunuz. Fotoğraflar bizim dükkandan.",
+  },
+  gallery: [
+    { img: "merdiven-dukkan.jpg", cap: "3 ayak ahşap merdivenler" },
+    { img: "yakacak-odun.jpg", cap: "Yakacak odun" },
+    { img: "sibirya-komur.jpg", cap: "İthal Sibirya kömürü" },
+    { img: "kovalar.jpg", cap: "Kova ve sepetler" },
+    { img: "dukkan-soba.jpg", cap: "Soba ve soba malzemeleri" },
+    { img: "merdiven-kamyon.jpg", cap: "Teslimata hazır" }
+  ],
   delivery: {
     on: true,
     title: "Kapınıza getiriyoruz",
     text: "Kömür ve odun siparişlerinizi Finike ve çevresine teslim ediyoruz. Ne kadar istediğinizi söyleyin, gün ve saati birlikte ayarlayalım.",
-    img: "eve-teslimat.jpg"
+    img: "teslimat-kamyon.jpg"
   },
   faq: [
     { q: "Finike'de kömür nereden alınır?", a: "Ülker Ticaret, Finike Yeşilyurt Mahallesi'nde, Hallaç Camii karşısında kömür satıyor. İthal Sibirya, briket ve sobalık kömür çeşitleri stokta." },

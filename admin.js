@@ -108,9 +108,7 @@ const PAGES = {
       { k: "hero.text", l: "Başlık altı yazı", t: "area", wide: true },
       { k: "hero.callText", l: "Arama butonu yazısı" },
       { k: "hero.waText", l: "WhatsApp butonu yazısı" },
-      { k: "hero.facts", l: "Kısa bilgiler (her satıra bir tane)", t: "area", list: true, wide: true },
-      { k: "hero.img", l: "Üst kısımdaki büyük fotoğraf", t: "img" },
-      { k: "hero.img2", l: "Üst kısımdaki küçük fotoğraf", t: "img" }
+      { k: "hero.facts", l: "Kısa bilgiler (her satıra bir tane)", t: "area", list: true, wide: true }
     ]));
     p.append(card("Fiyat panosu", "Panoda hangi ürünlerin görüneceğini Ürünler sayfasından \"Fiyat panosunda göster\" ile seçersiniz.", [
       { k: "hero.boardTitle", l: "Pano başlığı" },
@@ -127,6 +125,16 @@ const PAGES = {
       { k: "name", l: "Sekme adı" }, { k: "title", l: "Bölüm başlığı" },
       { k: "text", l: "Bölüm açıklaması", t: "area", wide: true }
     ], () => ({ id: newId("c"), name: "", title: "", text: "" }), x => x.name)) },
+  gallery: { title: "Dükkan fotoğrafları", draw: p => {
+    p.append(card("Dükkan bölümü", "Ürünlerin altında, dükkandan fotoğrafların göründüğü bölüm. İlk fotoğraf en büyük gösterilir.", [
+      { k: "about.on", l: "Bölümü göster", t: "bool", wide: true },
+      { k: "about.title", l: "Başlık", wide: true },
+      { k: "about.text", l: "Metin", t: "area", wide: true }
+    ]));
+    p.append(listCard("Fotoğraflar", "En iyi görünüm için 6 fotoğraf önerilir.",
+      SITE.gallery, [{ k: "img", l: "Fotoğraf", t: "img" }, { k: "cap", l: "Fotoğraf yazısı", h: "Boş bırakılırsa yazı görünmez." }],
+      () => ({ img: "", cap: "" }), x => x.cap || "Fotoğraf"));
+  } },
   delivery: { title: "Teslimat bölümü", draw: p => p.append(card("Teslimat", "Yeşil kutulu teslimat bölümü.", [
     { k: "delivery.on", l: "Bölümü göster", t: "bool", wide: true },
     { k: "delivery.title", l: "Başlık", wide: true },
@@ -138,6 +146,7 @@ const PAGES = {
     () => ({ q: "", a: "" }), x => x.q)) },
   contact: { title: "İletişim bilgileri", draw: p => p.append(card("İletişim", "Butonlar, harita ve alt kısım bu bilgileri kullanır.", [
     { k: "contact.phone", l: "Telefon", t: "tel" },
+    { k: "contact.phone2", l: "İkinci telefon", t: "tel", h: "İletişim bölümünde görünür. Boş bırakılırsa gizlenir." },
     { k: "contact.whatsapp", l: "WhatsApp numarası", t: "tel", h: "Ülke koduyla, boşluksuz: 905323151136. Boş bırakılırsa WhatsApp butonları gizlenir." },
     { k: "contact.waMessage", l: "WhatsApp hazır mesajı", wide: true },
     { k: "contact.address", l: "Adres", t: "area", rows: 2, wide: true },
@@ -149,7 +158,7 @@ const PAGES = {
   ])) },
   general: { title: "Genel ve görünüm", draw: p => {
     p.append(card("İşletme", "", [
-      { k: "brand.name", l: "İşletme adı", h: "İlk kelime koyu, gerisi turuncu yazılır." },
+      { k: "brand.name", l: "İşletme adı" },
       { k: "brand.tagline", l: "Kısa tanım" },
       { k: "footer", l: "En alttaki yazı", wide: true }
     ]));
